@@ -8,7 +8,7 @@ Dynamic Web Project
 2. Context root: "memo"
 3. web.xml 체크
 
-----------
+---
 
 ## 메모장 만들기
 
@@ -18,8 +18,8 @@ Dynamic Web Project
 
 - 메모 CRUD
 - 권한 처리
-- -> 작성자 확인 -> 수정 or 삭제
-- -> 모든 사용자 -> 읽기 or 쓰기
+  - 작성자 확인 -> 수정 or 삭제
+  - 모든 사용자 -> 읽기 or 쓰기
 
 ## DB
 
@@ -65,8 +65,32 @@ Dynamic Web Project
 
 - / = webapp 폴더
 
-## 작업 순서
+> ## 작업 순서
+
+** 반환값이 없는 작업(insert, update, delete)들은 업무 흐름이 거의 비슷함.
 
 1. template.jsp, asset.jsp
 2. list.jsp에서 HTML 작성
 3. main.css에서 CSS 작성
+4. add.jsp
+   1. input 태그의 name과 DB의 컬럼명을 동일하게 작성하는 습관 들이기
+5. addok.jsp
+   1. 데이터 가져오기(name, pw, memo)
+   2. DB작업 -> 메모 쓰기
+   3. 실행 결과 마무리
+6. list.jsp와 DB 연동
+   1. DB작업 - 목록 가져오기
+   2. 결과셋 - 화면 출력
+7. 수정과 삭제
+   1. 수정과 삭제를 위해 쿼리 스트링으로 pk를 넘긴다.(글번호)
+8. edit.jsp
+   1. 데이터 가져오기
+   2. DB 작성 -> select
+   3. 결과 데이터를 컨트롤에 출력
+   4. 암호와 DB상의 데이터를 비교 및 검증
+   5. 히든 태그로 글번호를 넘김
+9. editok.jsp
+   1. 데이터 가져오기(pw, memo, seq)
+   2. 사용자가 입력한 암호와 작성자가 입력한 암호가 같은지 검증
+   3. DB작업 -> 메모 수정하기(update)
+   4. 실행 결과 마무리
