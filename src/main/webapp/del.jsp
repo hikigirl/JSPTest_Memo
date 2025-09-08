@@ -1,20 +1,49 @@
+<%@page import="java.sql.ResultSet"%>
+<%@page import="java.sql.PreparedStatement"%>
+<%@page import="java.sql.Connection"%>
+<%@page import="com.test.memo.DBUtil"%>
 <%@page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%
+	//1.
+	String seq = request.getParameter("seq");
+	//2.
+	
+
+%>
 <!DOCTYPE html>
 <html lang="ko">
 <head>
 	<meta charset="UTF-8">
-	<title>Insert title here</title>
-	<link rel="stylesheet" href="http://bit.ly/3WJ5ilK" />
+	<title>Memo</title>
+	<%@ include file="/inc/asset.jsp" %>
 	<style>
 		
 	</style>
 </head>
 <body>
+	<%@ include file="/inc/header.jsp" %>
+	<h2>메모 <small>삭제하기</small></h2>
+	
+	<!-- input 태그의 name과 DB의 컬럼명을 동일하게 작성하는 습관 들이기 -->
+	<form action="/memo/delok.jsp" method="post">
+	<table class="vertical">
+		<tr>
+			<th>암호</th>
+			<td><input type="password" name="pw" required /></td>
+		</tr>
+	</table>
+	
+	<div>
+		<button class="edit" type="submit">삭제하기</button>
+		<button class="back" type="button" onclick="location.href='/memo/list.jsp';">돌아가기</button>
+	</div>
+	
+	<!-- hidden 태그로 작성한 값은 소스 보기에서 확인할 것  -->
+	<input type="hidden" name="seq" value = "<%= seq %>" />
+	</form>
 	
 	
-	<script src="https://code.jquery.com/jquery-3.7.1.js"></script>
-	<script src="https://bit.ly/4cMuheh"></script>
 	<script>
 		
 	</script>
